@@ -1,0 +1,182 @@
+{
+  "meta": {
+    "title": "古堡谜影",
+    "author": "Demo",
+    "start_room": "entrance_hall",
+    "intro": "你站在一座古老的城堡门前。厚重的铁门在你身后缓缓合拢，夜风拂过残破的旗帜，发出低沉的呜咽。你需要找到离开这里的办法……"
+  },
+  "rooms": {
+    "entrance_hall": {
+      "name": "入口大厅",
+      "description": "这是一间宽敞的入口大厅，大理石地板上蒙着薄尘。墙上挂着褪色的盔甲和一支旧火把。北面是一条幽深的走廊，东面是一扇橡木门。",
+      "exits": {
+        "north": "corridor",
+        "east": "study",
+        "south": "outside"
+      },
+      "items": ["torch"]
+    },
+    "corridor": {
+      "name": "幽暗走廊",
+      "description": "走廊两侧布满古老的画像，画中人的眼睛仿佛跟随着你。地面有一块松动的木板。北通餐厅，南回大厅，西可通向地下室。",
+      "exits": {
+        "south": "entrance_hall",
+        "north": "dining_room",
+        "west": "basement_door"
+      },
+      "items": []
+    },
+    "study": {
+      "name": "书房",
+      "description": "一间堆满书籍的书房。一张巨大的橡木书桌摆在中央，上面散落着泛黄的手稿。南面的墙上有一扇彩色玻璃窗，映照出诡异的图案。",
+      "exits": {
+        "west": "entrance_hall",
+        "south": "garden"
+      },
+      "items": ["key", "old_letter"]
+    },
+    "dining_room": {
+      "name": "餐厅",
+      "description": "长桌上还摆着一套未被收拾的银餐具，仿佛主人们刚刚离席。南接走廊，东通花园。",
+      "exits": {
+        "south": "corridor",
+        "east": "garden"
+      },
+      "items": ["silver_spoon"]
+    },
+    "garden": {
+      "name": "花园",
+      "description": "被月光笼罩的花园，枯萎的玫瑰在石径两旁摇曳。一口古井位于中央，井口用铁栏封住。北通书房，西接餐厅。",
+      "exits": {
+        "north": "study",
+        "west": "dining_room"
+      },
+      "items": ["well_rope"]
+    },
+    "basement_door": {
+      "name": "地下室铁门",
+      "description": "一扇厚重的铁门，门缝里透出阴冷的气息。门上挂着一把生锈的挂锁。向东可以回到走廊。",
+      "exits": {
+        "east": "corridor",
+        "down": { "to": "basement", "locked": true, "unlock_with": "key" }
+      },
+      "items": []
+    },
+    "basement": {
+      "name": "地下室",
+      "description": "阴冷潮湿的地下室，墙壁上渗着水珠。墙角堆着一些旧木箱，一只锈迹斑斑的铁梯通向上面。",
+      "exits": {
+        "up": "basement_door"
+      },
+      "items": ["gold_coin", "torch"]
+    },
+    "outside": {
+      "name": "城堡外",
+      "description": "你终于走出了城堡。清冷的月光洒在长满野草的小径上，远处森林的轮廓若隐若现。",
+      "exits": {
+        "north": "entrance_hall"
+      },
+      "items": [],
+      "ending": true
+    }
+  },
+  "items": {
+    "torch": {
+      "name": "旧火把",
+      "description": "一支还能点燃的旧火把。",
+      "aliases": ["火把", "火"]
+    },
+    "key": {
+      "name": "黄铜钥匙",
+      "description": "一把沉甸甸的黄铜钥匙，看起来能打开某扇门。",
+      "aliases": ["钥匙", "key"]
+    },
+    "old_letter": {
+      "name": "泛黄的信件",
+      "description": "一封信件，字迹模糊，似乎提到『地下室的秘密』。",
+      "aliases": ["信件", "信", "letter"]
+    },
+    "silver_spoon": {
+      "name": "银勺",
+      "description": "一把精致的银勺，或许还值几个钱。",
+      "aliases": ["勺子", "银勺"]
+    },
+    "well_rope": {
+      "name": "粗麻绳",
+      "description": "一根结实的麻绳，足够长。",
+      "aliases": ["绳子", "绳"]
+    },
+    "gold_coin": {
+      "name": "金币",
+      "description": "一枚闪闪发光的金币。",
+      "aliases": ["金币", "钱"]
+    }
+  },
+  "ambient_events": {
+    "interval_seconds": 60,
+    "probability": 0.6,
+    "global": [
+      "远处传来沉闷的钟声，回荡在空旷的城堡中。",
+      "一阵冷风拂过，烛火剧烈地摇晃了几下。",
+      "你听到了木地板发出的轻微吱嘎声，仿佛有什么东西刚刚走过。",
+      "墙壁深处传来细微的碎裂声，像是石砖在缓慢位移。",
+      "空气中弥漫着一股若有若无的霉味。"
+    ],
+    "by_room": {
+      "entrance_hall": [
+        "盔甲上的金属反光让你短暂地眯起了眼。",
+        "大厅里回荡着你自己的脚步声。"
+      ],
+      "corridor": [
+        "走廊尽头的画像似乎换了个姿势，你眨眨眼又觉得是错觉。",
+        "你听到远处有水滴从天花板滴落的声音。",
+        "地面的松动木板在你脚下发出了不祥的咯吱声。"
+      ],
+      "study": [
+        "书页在无风的情况下轻轻翻动了一页。",
+        "彩色玻璃窗透进的光线似乎变了颜色。",
+        "你闻到了墨水和旧纸张混合的气味。"
+      ],
+      "dining_room": [
+        "银餐具上反射出你的影子，似乎有人在你身后。",
+        "长桌的一角有淡淡的灰尘痕迹，像是刚被碰过。"
+      ],
+      "garden": [
+        "枯萎的玫瑰枝条在风中发出细碎的摩擦声。",
+        "古井深处传来遥远的回响，像是某种生物的呼吸。",
+        "月光穿过云层，花园的影子瞬间拉长又缩回。"
+      ],
+      "basement_door": [
+        "门缝里吹出的冷风让你打了个寒颤。",
+        "铁锈的气味从门缝里飘出，格外刺鼻。"
+      ],
+      "basement": [
+        "一滴水从天花板落下，在你脚边的水洼里溅起涟漪。",
+        "木箱后似乎有什么东西在轻微移动。",
+        "地下室深处传来沉闷的回响，像是巨大物体在缓慢滚动。"
+      ],
+      "outside": [
+        "夜风掠过草地，发出沙沙的低语。",
+        "远处森林里，一只夜鸟发出悠长的啼鸣。"
+      ]
+    }
+  },
+  "vocabulary": {
+    "move": ["go", "move", "walk", "走", "前往", "去", "往", "向"],
+    "take": ["take", "get", "pick", "拿", "拾取", "捡", "取"],
+    "drop": ["drop", "leave", "丢", "扔下", "放下"],
+    "inventory": ["inventory", "i", "inv", "物品", "背包", "清单"],
+    "look": ["look", "l", "看", "查看", "观察"],
+    "use": ["use", "用", "使用"],
+    "unlock": ["unlock", "open", "打开"],
+    "help": ["help", "?", "帮助"]
+  },
+  "directions": {
+    "north": ["north", "n", "北", "北方", "北边", "往北", "向北"],
+    "south": ["south", "s", "南", "南方", "南边", "往南", "向南"],
+    "east": ["east", "e", "东", "东方", "东边", "往东", "向东"],
+    "west": ["west", "w", "西", "西方", "西边", "往西", "向西"],
+    "up": ["up", "u", "上", "向上", "往上", "上楼"],
+    "down": ["down", "d", "下", "向下", "往下", "下楼"]
+  }
+}

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>古堡谜影 · 文字冒险</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <h1 id="title">古堡谜影</h1>
+      <button id="restart-btn" class="btn ghost" type="button">重新开始</button>
+    </header>
+
+    <main class="game">
+      <section class="panel scene-panel">
+        <h2>当前场景</h2>
+        <div id="scene" class="scene">正在加载…</div>
+        <div id="room-items" class="room-items"></div>
+      </section>
+
+      <section class="panel log-panel">
+        <h2>行动记录</h2>
+        <ul id="log" class="log"></ul>
+      </section>
+
+      <section class="panel inv-panel">
+        <h2>背包</h2>
+        <ul id="inventory" class="inventory"></ul>
+      </section>
+    </main>
+
+    <form id="cmd-form" class="cmd-form" autocomplete="off">
+      <input id="cmd" type="text" placeholder="输入指令，例如：往北走 / 拿 钥匙 / 物品" required />
+      <button type="submit" class="btn primary">执行</button>
+    </form>
+
+    <details class="help">
+      <summary>指令帮助</summary>
+      <pre>移动: 往北走 / go north / 向东
+拾取: 拿 钥匙 / take 火把
+丢弃: 丢 钥匙 / drop torch
+查看: 看 / look
+背包: 物品 / inventory
+使用: 用 钥匙 / unlock
+帮助: help</pre>
+    </details>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
